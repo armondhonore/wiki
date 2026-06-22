@@ -1,0 +1,27 @@
+application:
+  name: wikijs
+  pods:
+  - name: app
+    image: ghcr.io/requarks/wiki:2
+    path: /
+    servicePorts:
+    - 3000
+    vars:
+      DB_TYPE: postgres
+      DB_HOST: postgres.pod
+      DB_PORT: "5432"
+      DB_USER: wikijs
+      DB_PASS: wikijs
+      DB_NAME: wikijs
+  - name: postgres
+    image: postgres:16-alpine
+    servicePorts:
+    - 5432
+    vars:
+      POSTGRES_DB: wikijs
+      POSTGRES_USER: wikijs
+      POSTGRES_PASSWORD: wikijs
+    volumes:
+    - name: wikijs-db
+      mountPath: /var/lib/postgresql/data
+      size: 5Gi
